@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +19,6 @@
   body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 60% 50% at 15% 15%, rgba(232,201,126,0.05) 0%, transparent 60%), radial-gradient(ellipse 50% 60% at 85% 85%, rgba(92,186,125,0.04) 0%, transparent 60%); pointer-events: none; }
 
-  /* SETUP */
   #setup-screen { display:flex; flex-direction:column; align-items:center; gap:28px; animation:fadeUp .6s ease both; width:min(380px,92vw); }
   .logo { text-align:center; }
   .logo-title { font-family:'Playfair Display',serif; font-size:3.2rem; font-weight:700; color:var(--accent); letter-spacing:-1px; }
@@ -31,23 +29,17 @@
   .name-input { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--text); font-family:'Playfair Display',serif; font-size:1.15rem; outline:none; transition:border-color .2s; text-align:center; }
   .name-input::placeholder { color:var(--text-muted); font-style:italic; font-size:1rem; }
   .name-input:focus { border-color:rgba(232,201,126,.5); }
-  .phone-input { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:13px 16px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:.95rem; outline:none; transition:border-color .2s; text-align:center; }
-  .phone-input::placeholder { color:var(--text-muted); font-size:.88rem; }
-  .phone-input:focus { border-color:rgba(232,201,126,.5); }
-  .field-hint { font-size:.7rem; color:var(--text-muted); text-align:center; line-height:1.65; margin-top:6px; }
   .start-btn { width:100%; padding:14px; background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; border-radius:12px; color:#1a1200; font-family:'DM Sans',sans-serif; font-size:.95rem; font-weight:600; cursor:pointer; letter-spacing:.5px; transition:all .2s; box-shadow:0 4px 16px rgba(232,201,126,.25); }
   .start-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(232,201,126,.35); }
   .start-btn:active { transform:translateY(0); }
   .start-btn:disabled { opacity:.4; cursor:not-allowed; transform:none; box-shadow:none; }
 
-  /* CHAT */
   #chat-screen { display:none; width:min(900px,100vw); height:min(700px,100vh); background:var(--surface); border-radius:24px; border:1px solid var(--border); box-shadow:var(--shadow); flex-direction:column; overflow:hidden; animation:fadeUp .5s ease both; }
   .conn-bar { display:none; text-align:center; padding:6px; font-size:.7rem; background:rgba(255,80,80,.08); color:#ff8080; border-bottom:1px solid rgba(255,80,80,.1); }
   .conn-bar.on { display:block; }
   .offline-bar { display:none; text-align:center; padding:6px; font-size:.7rem; background:rgba(232,201,126,.06); color:var(--accent); border-bottom:1px solid rgba(232,201,126,.12); align-items:center; justify-content:center; gap:8px; }
   .offline-bar.on { display:flex; }
 
-  /* Header */
   .chat-header { padding:14px 18px; background:var(--surface2); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
   .hav { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#2a4038,#3d6b56); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1.1rem; color:#8ecfb0; flex-shrink:0; position:relative; }
   .sdot { width:10px; height:10px; background:var(--online); border-radius:50%; position:absolute; bottom:1px; right:1px; border:2px solid var(--surface2); transition:background .4s; }
@@ -60,7 +52,6 @@
   .icon-btn { background:none; border:1px solid var(--border); color:var(--text-muted); width:34px; height:34px; border-radius:9px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.85rem; transition:all .2s; }
   .icon-btn:hover { color:var(--accent); border-color:rgba(232,201,126,.4); }
 
-  /* Me bar */
   .me-bar { padding:6px 18px; font-size:.7rem; color:var(--text-muted); background:rgba(232,201,126,.03); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .me-bar .mn { color:var(--accent); font-weight:500; }
   .me-bar-btns { display:flex; gap:4px; }
@@ -69,7 +60,6 @@
 
   #wait-banner { display:none; padding:10px 18px; background:rgba(232,201,126,.05); border-bottom:1px solid rgba(232,201,126,.1); font-size:.75rem; color:var(--accent); text-align:center; animation:pulse 2s ease infinite; }
 
-  /* Messages */
   #msgs { flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:2px; scroll-behavior:smooth; }
   #msgs::-webkit-scrollbar { width:4px; }
   #msgs::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
@@ -87,7 +77,6 @@
   .bubble.bm { background:var(--bubble-me); border:1px solid var(--bubble-me-b); border-bottom-right-radius:5px; color:#d0d0f0; }
   .bubble.bt { background:var(--bubble-them); border:1px solid var(--bubble-them-b); border-bottom-left-radius:5px; color:#cceedd; }
 
-  /* Media */
   .msg-media { max-width:220px; border-radius:12px; display:block; cursor:pointer; }
   .msg-media:hover { opacity:.9; }
   .msg-video { max-width:220px; max-height:180px; border-radius:12px; display:block; }
@@ -99,7 +88,6 @@
   .mw.me .bmeta { flex-direction:row-reverse; }
   .sname { color:rgba(255,255,255,.28); }
   .tick { color:var(--accent); }
-  .sms-tag { color:var(--accent); opacity:.65; }
 
   .dsep { text-align:center; margin:14px 0 8px; }
   .dsep span { background:var(--surface); padding:3px 12px; font-size:.68rem; color:var(--text-muted); border:1px solid var(--border); border-radius:20px; }
@@ -112,7 +100,6 @@
   .sk { height:38px; border-radius:14px; background:linear-gradient(90deg,var(--surface2) 25%,rgba(255,255,255,.025) 50%,var(--surface2) 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; }
   .sk.s { width:38%; } .sk.m { width:56%; align-self:flex-end; } .sk.l { width:72%; }
 
-  /* Typing */
   .typing-row { display:none; align-items:center; gap:8px; padding:0 16px 10px; }
   .typing-row.on { display:flex; }
   .tdots { background:var(--surface2); border:1px solid var(--border); padding:9px 14px; border-radius:18px; border-bottom-left-radius:5px; display:flex; gap:4px; align-items:center; }
@@ -120,7 +107,6 @@
   .tdots span:nth-child(2){animation-delay:.2s} .tdots span:nth-child(3){animation-delay:.4s}
   .tlabel { font-size:.7rem; color:var(--text-muted); }
 
-  /* Input */
   .input-area { background:var(--surface2); border-top:1px solid var(--border); position:relative; padding-bottom:env(safe-area-inset-bottom,0); }
   .attach-preview { display:none; align-items:center; gap:10px; padding:8px 14px; background:rgba(232,201,126,.05); border-bottom:1px solid rgba(232,201,126,.1); font-size:.78rem; color:var(--text-muted); }
   .attach-preview.on { display:flex; }
@@ -144,12 +130,10 @@
   .sendbtn:hover { transform:scale(1.06); } .sendbtn:active { transform:scale(.96); }
   .sendbtn svg { width:18px; height:18px; fill:#1a1200; }
 
-  /* Lightbox */
   #lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,.95); z-index:100; align-items:center; justify-content:center; }
   #lightbox.on { display:flex; }
   .lb-close { position:absolute; top:16px; right:16px; background:var(--surface2); border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1rem; z-index:1; }
 
-  /* Toast */
   .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:30px; padding:8px 18px; font-size:.78rem; z-index:200; opacity:0; transition:opacity .3s; pointer-events:none; white-space:nowrap; max-width:90vw; text-align:center; }
   .toast.on { opacity:1; }
 
@@ -164,7 +148,7 @@
 </head>
 <body>
 
-<!-- SETUP -->
+<!-- SETUP — hidden by default, JS shows it -->
 <div id="setup-screen" style="display:none">
   <div class="logo">
     <div class="logo-title">OnlyUs</div>
@@ -176,18 +160,18 @@
       <label>What's your name?</label>
       <input class="name-input" id="name-input" type="text" placeholder="Your name…" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false">
     </div>
-    <button class="start-btn" id="start-btn" disabled onclick="startChat()">Start chatting →</button>
+    <button class="start-btn" id="start-btn" disabled>Start chatting →</button>
   </div>
 </div>
 
 <!-- CHAT -->
-<div id="chat-screen">
+<div id="chat-screen" style="display:none">
   <div class="conn-bar" id="conn-bar">⚡ Reconnecting…</div>
   <div class="offline-bar" id="offline-bar">
     <span>📵 Offline</span><span style="opacity:.6">— texts queued, 💬 sends via SMS</span>
   </div>
   <div class="chat-header">
-    <div class="hav" id="hav">?<div class="sdot off" id="sdot"></div></div>
+    <div class="hav" id="hav"><span id="hav-init">?</span><div class="sdot off" id="sdot"></div></div>
     <div class="hinfo">
       <div class="hname" id="hname">Waiting for the other person…</div>
       <div class="hstatus off" id="hstatus">not here yet</div>
@@ -225,7 +209,7 @@
       <input type="file" id="file-input" accept="image/*,video/*" onchange="onFileSelect(event)">
       <textarea class="minput" id="minput" placeholder="Write something…" rows="1"
         onkeydown="handleKey(event)" oninput="handleTyping()"></textarea>
-      <button class="sms-btn" onclick="sendViaSMS()" title="Send via SMS — works without data (GH format auto-detected)">💬</button>
+      <button class="sms-btn" onclick="sendViaSMS()" title="Send via SMS">💬</button>
       <button class="sendbtn" onclick="sendMessage()">
         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
@@ -233,7 +217,6 @@
   </div>
 </div>
 
-<!-- Lightbox -->
 <div id="lightbox" onclick="if(event.target===this)closeLightbox()">
   <button class="lb-close" onclick="closeLightbox()">✕</button>
   <div id="lb-content"></div>
@@ -258,37 +241,35 @@ const app = initializeApp({
   projectId: "us-only-68c69",
   storageBucket: "us-only-68c69.firebasestorage.app",
   messagingSenderId: "409988750148",
-  appId: "1:409988750148:web:b554ac13979087386cd511",
-  measurementId: "G-G411L7D4GJ"
+  appId: "1:409988750148:web:b554ac13979087386cd511"
 });
 const db = getFirestore(app);
 const storage = getStorage(app);
 
-const LS_ID   = 'onlyus_device_id';
-const LS_NAME = 'onlyus_name';
-const LS_PPH  = 'onlyus_pphone';   // partner phone (set via prompt)
-const LS_QUEUE = 'onlyus_queue';   // offline message queue
+const LS_ID    = 'onlyus_device_id';
+const LS_NAME  = 'onlyus_name';
+const LS_PPH   = 'onlyus_pphone';
+const LS_QUEUE = 'onlyus_queue';
 
-let myId    = localStorage.getItem(LS_ID);
-let myName  = localStorage.getItem(LS_NAME);
-let pPhone  = localStorage.getItem(LS_PPH) || '';
-let otherName  = null;
+let myId        = localStorage.getItem(LS_ID);
+let myName      = localStorage.getItem(LS_NAME);
+let pPhone      = localStorage.getItem(LS_PPH) || '';
+let otherName   = null;
 let typingTimer = null;
 let lastDate    = null;
 let pendingFile = null;
 let isOnline    = navigator.onLine;
 
-// Online/offline + queue flush
+// ── Network ──────────────────────────────────────────────
 function updateNet() {
   isOnline = navigator.onLine;
-  const ob = document.getElementById('offline-bar');
-  if (ob) ob.classList.toggle('on', !isOnline);
+  document.getElementById('offline-bar').classList.toggle('on', !isOnline);
   if (isOnline) flushQueue();
 }
 window.addEventListener('online',  updateNet);
 window.addEventListener('offline', updateNet);
 
-// Emoji
+// ── Emoji picker ─────────────────────────────────────────
 const epicker = document.getElementById('epicker');
 ['❤️','😂','😍','🥰','😊','🔥','👏','🎉','💛','✨','😭','🙏','💪','👀','😎','🤍','🫶','💬','✅','🌙','😘','🤭','😅','🎶','✌️','🌹','🥹','🫠','🤝','🙌'].forEach(e => {
   const b = document.createElement('button');
@@ -301,7 +282,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.icon-input-btn') && !e.target.closest('#epicker')) epicker.classList.remove('on');
 });
 
-// File attachment
+// ── File attachment ───────────────────────────────────────
 window.onFileSelect = e => {
   const file = e.target.files[0]; if (!file) return;
   if (!isOnline) { showToast('📵 Need data to send photos/videos'); e.target.value = ''; return; }
@@ -317,25 +298,30 @@ window.clearAttach = () => {
   document.getElementById('attach-preview').classList.remove('on');
 };
 
-// Boot
+// ── Boot ─────────────────────────────────────────────────
 if (myName && myId) {
   enterChat();
 } else {
+  // Show setup screen
   document.getElementById('setup-screen').style.display = 'flex';
   const ni = document.getElementById('name-input');
   const sb = document.getElementById('start-btn');
-  ni.addEventListener('input', () => sb.disabled = ni.value.trim().length < 1);
+  ni.addEventListener('input', () => { sb.disabled = ni.value.trim().length < 1; });
   ni.addEventListener('keydown', e => { if (e.key === 'Enter' && !sb.disabled) startChat(); });
+  sb.addEventListener('click', startChat);
   setTimeout(() => ni.focus(), 100);
 }
 
-// Setup
+// ── Setup ─────────────────────────────────────────────────
 window.startChat = async () => {
   const name = document.getElementById('name-input').value.trim();
   if (!name) return;
 
+  // Claim a slot (A or B)
   const slotA = doc(db, 'presence', 'deviceA');
-  const snapA = await getDoc(slotA);
+  let snapA;
+  try { snapA = await getDoc(slotA); } catch(e) { snapA = { exists: () => false }; }
+
   if (!snapA.exists() || snapA.data().name === name) {
     myId = 'deviceA';
     await setDoc(slotA, { name, online: true, ts: serverTimestamp() });
@@ -346,22 +332,23 @@ window.startChat = async () => {
   myName = name;
   localStorage.setItem(LS_ID, myId);
   localStorage.setItem(LS_NAME, myName);
+  document.getElementById('setup-screen').style.display = 'none';
   enterChat();
 };
 
-// Enter chat
+// ── Enter chat ────────────────────────────────────────────
 async function enterChat() {
-  document.getElementById('setup-screen').style.display = 'none';
-  document.getElementById('chat-screen').style.display  = 'flex';
+  document.getElementById('chat-screen').style.display = 'flex';
   document.getElementById('me-label').textContent = myName;
   updateNet();
 
   const myRef = doc(db, 'presence', myId);
-  await setDoc(myRef, { name: myName, online: true, ts: serverTimestamp() });
+  // Update presence (catch if offline)
+  try { await setDoc(myRef, { name: myName, online: true, ts: serverTimestamp() }); } catch(e){}
 
   window.addEventListener('visibilitychange', async () => {
     const on = document.visibilityState !== 'hidden';
-    await setDoc(myRef, { name: myName, online: on, ts: serverTimestamp() });
+    try { await setDoc(myRef, { name: myName, online: on, ts: serverTimestamp() }); } catch(e){}
   });
 
   const otherId = myId === 'deviceA' ? 'deviceB' : 'deviceA';
@@ -372,7 +359,7 @@ async function enterChat() {
       const on = d.online === true;
       document.getElementById('wait-banner').style.display = 'none';
       document.getElementById('hname').textContent = otherName;
-      document.getElementById('hav').childNodes[0].textContent = otherName[0].toUpperCase();
+      document.getElementById('hav-init').textContent = otherName[0].toUpperCase();
       document.getElementById('sdot').className = on ? 'sdot' : 'sdot off';
       document.getElementById('hstatus').textContent = on ? 'online' : 'offline';
       document.getElementById('hstatus').className  = on ? 'hstatus' : 'hstatus off';
@@ -381,7 +368,7 @@ async function enterChat() {
       otherName = null;
       document.getElementById('wait-banner').style.display = 'block';
       document.getElementById('hname').textContent = 'Waiting for the other person…';
-      document.getElementById('hav').childNodes[0].textContent = '?';
+      document.getElementById('hav-init').textContent = '?';
       document.getElementById('sdot').className  = 'sdot off';
       document.getElementById('hstatus').textContent = 'not here yet';
       document.getElementById('hstatus').className   = 'hstatus off';
@@ -394,18 +381,20 @@ async function enterChat() {
     if (t) scrollBot();
   });
 
-  onSnapshot(query(collection(db, 'messages'), orderBy('timestamp', 'asc')), snap => {
-    document.getElementById('conn-bar').classList.remove('on');
-    renderMsgs(snap.docs);
-  }, () => document.getElementById('conn-bar').classList.add('on'));
+  onSnapshot(
+    query(collection(db, 'messages'), orderBy('timestamp', 'asc')),
+    snap => {
+      document.getElementById('conn-bar').classList.remove('on');
+      renderMsgs(snap.docs);
+    },
+    () => document.getElementById('conn-bar').classList.add('on')
+  );
 
   document.getElementById('minput').focus();
 }
 
-// Offline queue helpers
-function getQueue() {
-  try { return JSON.parse(localStorage.getItem(LS_QUEUE) || '[]'); } catch { return []; }
-}
+// ── Offline queue ─────────────────────────────────────────
+function getQueue() { try { return JSON.parse(localStorage.getItem(LS_QUEUE) || '[]'); } catch { return []; } }
 function saveQueue(q) { localStorage.setItem(LS_QUEUE, JSON.stringify(q)); }
 
 async function flushQueue() {
@@ -427,7 +416,7 @@ async function flushQueue() {
   }
 }
 
-// Send (text or media)
+// ── Send ──────────────────────────────────────────────────
 window.sendMessage = async () => {
   const inp  = document.getElementById('minput');
   const text = inp.value.trim();
@@ -442,7 +431,6 @@ window.sendMessage = async () => {
   inp.value = ''; inp.style.height = 'auto'; clearTyping();
 
   if (!isOnline) {
-    // Queue locally and show optimistic bubble
     const qMsg = { id: Date.now()+'', text, sender: myId, senderName: myName, ts: Date.now() };
     const q = getQueue(); q.push(qMsg); saveQueue(q);
     showQueuedBubble(text);
@@ -456,12 +444,9 @@ window.sendMessage = async () => {
   } catch(e) { document.getElementById('conn-bar').classList.add('on'); }
 };
 
-// Show a local "pending" bubble for queued messages
 function showQueuedBubble(text) {
   const c = document.getElementById('msgs');
-  // Remove empty state if present
-  const es = c.querySelector('.empty-state');
-  if (es) es.remove();
+  const es = c.querySelector('.empty-state'); if (es) es.remove();
   const now = new Date();
   const time = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
   const w = document.createElement('div');
@@ -475,21 +460,19 @@ function showQueuedBubble(text) {
   c.appendChild(w); scrollBot();
 }
 
-// Format phone → GH international format if local
 function toGhIntl(num) {
   const d = num.replace(/\D/g,'');
   if (d.startsWith('233')) return '+' + d;
   if (d.startsWith('0') && d.length === 10) return '+233' + d.slice(1);
   if (d.length === 9) return '+233' + d;
-  return '+' + d; // best effort
+  return '+' + d;
 }
 
-// SMS fallback — opens native SMS app
 window.sendViaSMS = () => {
   const inp  = document.getElementById('minput');
   const text = inp.value.trim();
   if (!text) { showToast('Type a message first'); return; }
-  let phone = pPhone || localStorage.getItem(LS_PPH) || '';
+  let phone = pPhone;
   if (!phone) {
     phone = prompt("Partner's phone number (e.g. 0244123456):");
     if (!phone || !phone.trim()) return;
@@ -497,19 +480,16 @@ window.sendViaSMS = () => {
     pPhone = phone;
     localStorage.setItem(LS_PPH, phone);
   }
-  const intl = toGhIntl(phone);
-  window.location.href = 'sms:' + intl + '?body=' + encodeURIComponent('[OnlyUs] ' + text);
+  window.location.href = 'sms:' + toGhIntl(phone) + '?body=' + encodeURIComponent('[OnlyUs] ' + text);
 };
 
-// Upload photo/video
+// ── Upload media ──────────────────────────────────────────
 async function uploadMedia(file, caption) {
-  if (!isOnline) { showToast('📵 Need data to send media'); return; }
   const isVid = file.type.startsWith('video/');
   const ext   = file.name.split('.').pop() || (isVid ? 'mp4' : 'jpg');
   const path  = `media/${myId}_${Date.now()}.${ext}`;
   const ref   = sRef(storage, path);
 
-  // Optimistic uploading bubble
   const lid = 'up_' + Date.now();
   const c   = document.getElementById('msgs');
   const w   = document.createElement('div');
@@ -518,7 +498,7 @@ async function uploadMedia(file, caption) {
     <div class="mav m h">${myName[0].toUpperCase()}</div>
     <div class="bwrap" style="align-items:flex-end">
       <div class="bubble bm">
-        <div class="upload-progress">📤 Uploading ${isVid ? 'video' : 'photo'}…</div>
+        <div class="upload-progress">📤 Uploading…</div>
         <div class="upload-bar"><div class="upload-fill" id="fill_${lid}"></div></div>
         ${caption ? `<div style="margin-top:6px;font-size:.85rem">${esc(caption)}</div>` : ''}
       </div>
@@ -554,12 +534,15 @@ window.handleTyping = () => {
   setTyp(true); clearTimeout(typingTimer);
   typingTimer = setTimeout(clearTyping, 2500);
 };
-async function setTyp(v)   { try { await setDoc(doc(db,'typing',myId),{t:v}); } catch(e){} }
-async function clearTyping(){ try { await deleteDoc(doc(db,'typing',myId)); }  catch(e){} }
+async function setTyp(v)    { try { await setDoc(doc(db,'typing',myId),{t:v}); } catch(e){} }
+async function clearTyping() { try { await deleteDoc(doc(db,'typing',myId)); }  catch(e){} }
 
-// Render messages
+// ── Render messages ───────────────────────────────────────
 function renderMsgs(docs) {
   const c = document.getElementById('msgs');
+  // Remove queued optimistic bubbles (they'll reappear via Firestore)
+  c.querySelectorAll('.queued-bubble').forEach(el => el.remove());
+
   if (!docs.length) {
     c.innerHTML = `<div class="empty-state"><div class="ei">💛</div><p>No messages yet — say hello!</p></div>`;
     return;
@@ -612,7 +595,7 @@ function renderMsgs(docs) {
   scrollBot();
 }
 
-// Lightbox
+// ── Lightbox ──────────────────────────────────────────────
 window.openLightbox = (type, url) => {
   const cnt = document.getElementById('lb-content');
   cnt.innerHTML = type === 'video'
@@ -627,7 +610,7 @@ window.closeLightbox = () => {
 
 function scrollBot() { const c = document.getElementById('msgs'); c.scrollTop = c.scrollHeight; }
 
-// Clear chat
+// ── Clear chat ────────────────────────────────────────────
 window.clearChat = async () => {
   if (!confirm('Delete all messages for both of you? Cannot be undone.')) return;
   try {
@@ -638,26 +621,17 @@ window.clearChat = async () => {
   } catch(e){}
 };
 
-// Change name
+// ── Change name ───────────────────────────────────────────
 window.changeName = async () => {
   const n = prompt('Your new name:', myName);
   if (!n || !n.trim() || n.trim() === myName) return;
   myName = n.trim();
   localStorage.setItem(LS_NAME, myName);
   document.getElementById('me-label').textContent = myName;
-  await setDoc(doc(db,'presence',myId),{name:myName,online:true,ts:serverTimestamp()});
+  try { await setDoc(doc(db,'presence',myId),{name:myName,online:true,ts:serverTimestamp()}); } catch(e){}
 };
 
-// Update partner phone (accessible via prompt if SMS is tapped with no number saved)
-window.changePhone = () => {
-  const pp = prompt("Partner's phone number (e.g. 0244123456):", pPhone);
-  if (pp === null) return;
-  pPhone = pp.trim();
-  localStorage.setItem(LS_PPH, pPhone);
-  showToast('Phone saved ✓');
-};
-
-// Toast
+// ── Toast ─────────────────────────────────────────────────
 function showToast(msg, dur = 3200) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('on');
